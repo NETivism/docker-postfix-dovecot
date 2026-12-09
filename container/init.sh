@@ -159,7 +159,7 @@ if [ -n "$mailaddr" ]; then
         #echo "Adding user $user@$domain to /etc/dovecot/users"
         echo "$user@$domain::5000:5000::/home/vmail/$domain/$user/:/bin/false::" >> /etc/dovecot/users
 
-        passwd=$(pwgen)
+        passwd=$(pwgen -s 24 1)
         passhash=$(doveadm pw -p $passwd -u $user)
         echo "{\"email\":[{\"username\":\"${user}@${domain}\", \"password\":\"${passwd}\"}]}" > /home/vmail/tmp/vmail_json
         echo "{\"email\":[{\"username\":\"${user}@${domain}\", \"password\":\"${passwd}\"}]}" > /home/vmail/tmp/${user}

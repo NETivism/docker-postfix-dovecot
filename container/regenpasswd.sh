@@ -4,7 +4,7 @@ if [ -z "$1" ]; then
   exit 1;
 else
   USER=$1
-  PASSWD=$(pwgen)
+  PASSWD=$(pwgen -s 24 1)
   PASSHASH=$(doveadm pw -p $PASSWD -u $USER)
   cp -f /etc/dovecot/passwd /etc/dovecot/passwd.old
   grep -v "^$USER@$MAILNAME:" /etc/dovecot/passwd > /tmp/passwd
